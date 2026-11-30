@@ -1,0 +1,8 @@
+{
+  "include": ["src", "tests", "examples"],
+  "exclude": ["**/__pycache__"],
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.13",
+  "reportMissingModuleSource": "none",
+  "reportUnnecessaryTypeIgnoreComment": "warning"
+}

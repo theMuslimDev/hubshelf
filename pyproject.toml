@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hubshelf"
+version = "0.1.0"
+description = "Keyed local artifact storage with the Hugging Face Hub as the store of truth."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = ["huggingface_hub>=2.4"]
+authors = [{ name = "Muhammed Mahmood" }]
+keywords = ["huggingface", "hub", "artifacts", "machine-learning", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+hubshelf = "hubshelf.cli:main"
+
+[project.optional-dependencies]
+weights = ["safetensors>=0.4"]
+dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380", "safetensors>=0.4", "numpy>=1.26"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hubshelf = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

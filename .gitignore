@@ -1,0 +1,20 @@
+# Secrets: tokens live here and nowhere else.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+
+# hubshelf runtime files and local artifacts
+*.tmp
+.hubshelf/
+.DS_Store

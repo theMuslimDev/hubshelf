@@ -1,0 +1,17 @@
+# Lint rules: I sorted imports, E/F pycodestyle + pyflakes, N pep8-naming, UP/B modern syntax
+# and bugbear, S security (flake8-bandit), D100 module docstring, T201 no print in library code.
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[lint]
+select = ["I", "E", "F", "N", "UP", "B", "S", "D100", "T201"]
+
+[lint.isort]
+known-first-party = ["hubshelf", "helpers"]
+
+[lint.per-file-ignores]
+# Tests and examples are scripts too: print is fine, and fakes mimic the HfApi method names.
+# Tests also use assert, fake tokens ("do-not-print-me") and run their own scripts as subprocesses.
+"tests/**" = ["T201", "N802", "N803", "N806", "B010", "S101", "S105", "S106", "S603"]
+"examples/**" = ["T201"]

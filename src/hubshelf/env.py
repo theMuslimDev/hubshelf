@@ -3,7 +3,7 @@
 The ``.env`` file holds ``KEY=VALUE`` lines: ``#`` comments, blank lines, optional single or double
 quotes around the value, and an optional leading ``export``. Its default location is
 ``$HUBSHELF_ENV``, else ``.env`` next to ``hubshelf.toml`` (``./.env`` without a config).
-Copy ``.env.example`` to ``.env`` and run ``chmod 600 .env``.
+Run ``chmod 600 .env`` after creating it; the repository's ``.env.example`` is a template.
 On POSIX a file that group or others can read or write is refused (``InsecureEnvFileError``),
 because anyone who can read it can use the token and anyone who can write it can swap it.
 

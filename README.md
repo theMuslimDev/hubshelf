@@ -6,23 +6,31 @@ The Hub holds the verified copy; each machine's disk is a cache you can free. A 
 driven by one `hubshelf.toml`, shows what needs pushing the way `git status` does, and a small
 library does the same work inside your scripts.
 
-> [!WARNING]
-> Experimental. hubshelf is a small personal tool, shared as it is. Expect rough edges and changes
-> that break things between versions.
+> **Warning:** Experimental. hubshelf is a small personal tool, shared as it is. Expect rough edges
+> and changes that break things between versions.
 
 ## Install
 
-You need Python 3.13 or newer. From the repository folder, install into whichever environment you
-use:
+You need Python 3.13 or newer:
 
 ```bash
-pip install -e .
+pip install hubshelf
 ```
 
-`uv pip install -e .` works the same way. This registers the `hubshelf` command
-(`python -m hubshelf` always works). Add the `weights` extra (`.[weights]`) for the safetensors
-helpers. Copy `.env.example` to `.env` next to your `hubshelf.toml`, fill in your tokens and run
-`chmod 600 .env`. hubshelf refuses to read a `.env` that other users can read, and says why.
+`uv add hubshelf` works the same way. This registers the `hubshelf` command
+(`python -m hubshelf` always works). Add the `weights` extra (`pip install "hubshelf[weights]"`) for
+the safetensors helpers.
+
+Put your Hugging Face tokens in a `.env` next to your `hubshelf.toml`, one per repo, and run
+`chmod 600 .env`. The variable name comes from the repo name:
+
+```bash
+HF_TOKEN_YOUR_MODELS=
+HF_TOKEN_YOUR_RESULTS=
+```
+
+`HF_TOKEN` is the fallback for every repo; [`.env.example`][env-example] explains the rest. hubshelf
+refuses to read a `.env` that other users can read, and says why.
 
 ## The commands
 
@@ -87,7 +95,7 @@ fresh machine, `hubshelf status --remote` lists what is on the Hub.
 same bytes, and leaves `<file>.hfref` recording the exact version. `hubshelf fetch` on that path
 brings back that version, even if a newer one was pushed since.
 
-See [the command line guide](docs/cli.md) for every option.
+See [the command line guide][cli] for every option.
 
 ## In your scripts
 
@@ -121,8 +129,9 @@ store.cleanup("model.best", verified, run="r1")  # delete locally, keep the .hfr
 
 Network calls never raise on their own: a failure comes back as a result with `ok=False` and the
 reason, and `raise_for_error()` turns it into an exception where your script should stop. Fetching
-is off unless you pass `enable=True` (or `enable_fetch=True` on the store). Run
-`python examples/offline_demo.py` to watch the whole cycle against a fake Hub, with no network.
+is off unless you pass `enable=True` (or `enable_fetch=True` on the store). In a clone of the
+repository, run `python examples/offline_demo.py` to watch the whole cycle against a fake Hub, with
+no network.
 
 ## What this is not
 
@@ -133,14 +142,19 @@ frees disk only after the Hub copy is verified.
 
 ## Documentation
 
-| Doc                            | What it covers                                               |
-| ------------------------------ | ------------------------------------------------------------ |
-| [Command line](docs/cli.md)    | Config, commands, tracked files, two machines and the doctor |
-| [Library guide](docs/guide.md) | Keys, markers, repos and tokens, operations, two machines    |
-| [Design notes](DESIGN.md)      | What was kept, changed and left out, and why                 |
+| Doc                    | What it covers                                               |
+| ---------------------- | ------------------------------------------------------------ |
+| [Command line][cli]    | Config, commands, tracked files, two machines and the doctor |
+| [Library guide][guide] | Keys, markers, repos and tokens, operations, two machines    |
+| [Design notes][design] | What was kept, changed and left out, and why                 |
 
 ## Develop
 
-To work on hubshelf itself, run `conda create -n hubshelf python=3.13`, then
+To work on hubshelf itself, clone the repository, run `conda create -n hubshelf python=3.13`, then
 `pip install -e .[dev]`. Run `ruff check .`, `ruff format --check .`, `pyright` and `pytest` from
 the repository folder. The tests use a fake Hub and never touch the network.
+
+[cli]: https://github.com/theMuslimDev/hubshelf/blob/main/docs/cli.md
+[design]: https://github.com/theMuslimDev/hubshelf/blob/main/DESIGN.md
+[env-example]: https://github.com/theMuslimDev/hubshelf/blob/main/.env.example
+[guide]: https://github.com/theMuslimDev/hubshelf/blob/main/docs/guide.md

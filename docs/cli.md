@@ -200,5 +200,5 @@ cannot write a file that the command line would then call untracked.
 
 ## Making the command available
 
-`pip install -e .` registers the `hubshelf` command in the active environment. Without it,
+`pip install hubshelf` registers the `hubshelf` command in the active environment. Without it,
 `python -m hubshelf` does the same thing wherever the package is importable.

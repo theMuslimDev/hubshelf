@@ -80,7 +80,8 @@ def check_config(config: Config | None, error: str | None) -> Check:
 def check_env_file(path: Path) -> Check:
     """INFO / PASS / FAIL for the ``.env`` file: present, and (on POSIX) for the owner only."""
     if not path.is_file():
-        return Check(".env", INFO, f"no file at {path}", "cp .env.example .env && chmod 600 .env")
+        fix = "create it with your HF_TOKEN_<REPO>=... lines, then chmod 600 .env (see the README)"
+        return Check(".env", INFO, f"no file at {path}", fix)
     if env.refuses(path):
         detail = (
             f"{path} is readable or writable by group or others; hubshelf will not read tokens "

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hubshelf"
-version = "0.1.0"
+version = "0.1.1"
 description = "Keyed local artifact storage with the Hugging Face Hub as the store of truth."
 readme = "README.md"
 license = "MIT"
@@ -25,6 +25,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Repository = "https://github.com/theMuslimDev/hubshelf"
+Documentation = "https://github.com/theMuslimDev/hubshelf/blob/main/docs/guide.md"
+Issues = "https://github.com/theMuslimDev/hubshelf/issues"
 
 [project.scripts]
 hubshelf = "hubshelf.cli:main"
